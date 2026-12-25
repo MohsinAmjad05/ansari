@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IronPulse Gym Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <section id="login">
+    <div class="hero">
+      <div class="logo" style="position:absolute;top:36px">Iron<i>Pulse</i></div>
+      <h1>Run your gym, not your spreadsheets.</h1>
+      <p>Members, plans, payments and attendance in one place.</p>
+      <div class="st">
+        <div><b>120+</b>Members</div>
+        <div><b>4</b>Trainers</div>
+        <div><b>3</b>Plans</div>
+      </div>
+    </div>
+    <div class="lf">
+      <form id="signupForm" style="display:none;width:100%;max-width:360px">
+        <h2>Create Account</h2>
+
+        <p style="color:var(--mut);margin-bottom:14px">
+          Sign up to access your gym membership.
+        </p>
+
+        <label>Full Name</label>
+        <input name="name" required>
+
+        <!-- Username field yahan add ki hai -->
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose a username" required>
+
+        <label>Phone Number</label>
+        <input name="phone" required pattern="[0-9+\- ]{7,}">
+
+        <label>Email</label>
+        <input name="email" type="email" required>
+
+        <label>Date of Birth</label>
+        <input name="dob" type="date" required>
+
+        <label>Membership Plan</label>
+        <select name="plan" id="signupPlan" required></select>
+
+        <label>Password</label>
+        <input name="password" type="password" minlength="6" required>
+
+        <label>Confirm Password</label>
+        <input name="confirmPassword" type="password" minlength="6" required>
+
+        <button class="btn" style="width:100%;margin-top:18px">
+          Create Account
+        </button>
+
+        <p style="margin-top:12px;text-align:center">
+          Already have an account?
+          <a href="#" id="showLogin" style="color:var(--ac)">
+            Login
+          </a>
+        </p>
+      </form>
+      <form id="lf">
+        <h2>Welcome back</h2>
+
+        <p style="color:var(--mut);margin-bottom:14px">
+          Sign in to manage your gym.
+        </p>
+
+        <label>Login As</label>
+        <select id="loginRole">
+          <option value="Admin">Admin</option>
+          <option value="Member">Member</option>
+          <option value="Trainer">Trainer</option>
+        </select>
+
+        <label>Username</label>
+        <input id="lu" value="admin" required>
+
+        <label>Password</label>
+        <input id="lp" type="password" value="admin123" required>
+
+        <button class="btn" style="width:100%;margin-top:18px">
+          Login
+        </button>
+
+        <p style="margin-top:12px;text-align:center">
+          <a href="#" id="fp" style="color:var(--ac)">
+            Forgot Password?
+          </a>
+        </p>
+        <p style="margin-top:12px;text-align:center">
+          Don't have an account?
+          <a href="#" id="showSignup" style="color:var(--ac)">
+            Sign Up
+          </a>
+        </p>
+        <p style="color:var(--mut);font-size:12px;margin-top:12px;text-align:center">
+          Member: Use your Member ID and password<br>
+          Trainer: Use your trainer username and password </p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app">
+    <header>
+      <div class="brand"><i>⚡</i>IronPulse</div>
+      <nav id="nav"><a data-p="dash">▦ Dashboard</a><a data-p="members">Members</a><a data-p="reg">+ New Member</a><a
+          data-p="plans">Plans</a><a data-p="pay">Payments</a><a data-p="att">Attendance</a><a
+          data-p="trn">Trainers</a><a data-p="rep">Reports</a><a data-p="set">Settings</a></nav>
+      <span class="chip" id="roleChip">● Admin</span><button class="btn o s" id="out">⏻ Logout</button>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h2 id="ttl" style="display:inline"></h2>
+        </div><span id="gn" style="color:var(--mut)"></span>
+      </div>
+
+      <div class="page" id="dash">
+        <div class="card hd"><i class="ic">▦</i>
+          <div>
+            <h3>Dashboard</h3><small>Overview of your gym members, trainers, and assignments</small>
+          </div>
+        </div>
+        <div class="grid g4" id="ds"></div>
+        <div class="card mt">
+          <div class="sh"><i class="ic">☺</i>
+            <h3>Members</h3><span class="sp" style="flex:1"></span><input id="dms" placeholder="Search members..."
+              oninput="rDash()">
+          </div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>NAME
+                  <th>EMAIL
+                  <th>PHONE
+                  <th>TRAINER
+                  <th>PHOTO
+                  <th>STATUS
+                  <th>VALID UNTIL
+                  <th>JOINED
+                  <th>ACTIONS
+                </tr>
+              </thead>
+              <tbody id="dmt"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card mt">
+          <div class="sh"><i class="ic">♞</i>
+            <h3>Trainers</h3><span class="sp" style="flex:1"></span><input id="dts" placeholder="Search trainers..."
+              oninput="rDash()">
+          </div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>NAME
+                  <th>PHOTO
+                  <th>EMAIL
+                  <th>PHONE
+                  <th>JOINED
+                  <th>ACTIONS
+                </tr>
+              </thead>
+              <tbody id="dtt"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid g3 mt">
+          <div class="card">
+            <div style="text-align:center;margin-bottom:16px"><i class="ic" style="margin:0 auto 8px">⛓</i>
+              <h3>Assign Trainer</h3><small style="color:var(--mut)">Link a trainer to a member</small>
+            </div>
+            <label>MEMBER</label><select id="asm"></select><label>TRAINER</label><select id="ast"></select>
+            <button class="btn" id="asb" style="display:block;margin:18px auto 0">✓ Assign Trainer</button>
+          </div>
+          <div class="card">
+            <div style="text-align:center;margin-bottom:16px"><i class="ic"
+                style="margin:0 auto 8px;color:#22c55e;background:#22c55e22">◔</i>
+              <h3>Membership Overview</h3><small style="color:var(--mut)">Current membership status</small>
+            </div>
+            <div id="ovw"></div>
+          </div>
+          <div class="card">
+            <div style="text-align:center;margin-bottom:16px"><i class="ic"
+                style="margin:0 auto 8px;color:#22c55e;background:#22c55e22">₨</i>
+              <h3>Revenue Tracker</h3><small style="color:var(--mut)">Earnings from memberships</small>
+            </div>
+            <div id="rvt"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="members">
+        <div class="card">
+          <div class="tools"><input id="ms" placeholder="Search by name, phone or ID..."><span class="sp"></span><button
+              class="btn" data-p="reg">+ Add Member</button></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID
+                  <th>Name
+                  <th>Phone
+                  <th>Plan
+                  <th>Status
+                  <th>Actions
+                </tr>
+              </thead>
+              <tbody id="mt"></tbody>
+            </table>
+          </div>
+          <div class="pg" id="mp"></div>
+        </div>
+      </div>
+
+      <div class="page" id="reg">
+        <div class="card reg">
+          <form id="rf"><label>Full Name</label><input name="name" required>
+            <label>Phone Number</label><input name="phone" required pattern="[0-9+\- ]{7,}"
+              title="Enter a valid phone number"><label>Email</label><input name="email" type="email" required>
+            <label>Date of Birth</label><input name="dob" type="date" required><label>Membership Plan</label><select
+              name="plan" id="rpl" required></select>
+            <div class="form-group">
+              <label for="memberPassword">Member Password</label>
+              <input type="password" id="memberPassword" name="password" placeholder="Set member's password"
+                minlength="6" required>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end"><button type="button"
+                class="btn o" data-p="members">Cancel</button><button class="btn">Register</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="page" id="plans">
+        <div class="card">
+          <div class="tools"><span class="sp"></span><button class="btn" id="ap">+ Add Plan</button></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plan Name
+                  <th>Duration
+                  <th>Price
+                  <th>Features
+                  <th>Actions
+                </tr>
+              </thead>
+              <tbody id="pt"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="pay">
+        <div class="card">
+          <div class="tools"><input id="ps" placeholder="Search by member name or ID..."><span class="sp"></span><button
+              class="btn" id="apy">+ Add Payment</button></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID
+                  <th>Member Name
+                  <th>Amount
+                  <th>Method
+                  <th>Date
+                  <th>Status
+                  <th>Actions
+                </tr>
+              </thead>
+              <tbody id="yt"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="att">
+        <div class="card">
+          <div class="tools"><input type="date" id="ad" style="max-width:190px"><span class="sp"></span><button
+              class="btn" id="ma">Mark Attendance</button></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID
+                  <th>Member Name
+                  <th>Check In
+                  <th>Status
+                  <th>Actions
+                </tr>
+              </thead>
+              <tbody id="at"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="trn">
+        <div class="card">
+          <div class="tools"><span class="sp"></span><button class="btn" id="atr">+ Add Trainer</button></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID
+                  <th>Name
+                  <th>Speciality
+                  <th>Phone
+                  <th>Actions
+                </tr>
+              </thead>
+              <tbody id="tt"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="rep">
+        <div class="card">
+          <div class="tools" style="align-items:end">
+            <div><label>Report Type</label><select id="rt">
+                <option>Membership Report</option>
+                <option>Payment Report</option>
+                <option>Attendance Report</option>
+              </select></div>
+            <div><label>Date Range</label><select id="rr">
+                <option value="7">Last 7 Days</option>
+                <option value="30" selected>Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+              </select></div>
+            <button class="btn" id="gr">Generate</button><span class="sp"></span><button class="btn o"
+              id="pr">Print</button>
+          </div>
+          <div class="grid g4" id="rs"></div>
+          <h3 id="rct" style="margin:18px 0 6px"></h3>
+          <div id="rch"></div>
+        </div>
+      </div>
+
+      <div class="page" id="set">
+        <div class="card">
+          <div class="tabs">
+            <nav id="sn"></nav>
+            <div id="sb"></div>
+          </div>
+        </div>
+      </div>
+      <div class="page" id="memberHome">
+        <div class="card hd">
+          <i class="ic">☺</i>
+          <div>
+            <h3>Member Dashboard</h3>
+            <small>Your personal gym information</small>
+          </div>
+        </div>
+
+        <div class="grid g4 mt" id="memberStats"></div>
+
+        <div class="grid g2 mt">
+          <div class="card">
+            <h3 style="margin-bottom:16px">My Profile</h3>
+            <div class="kv" id="memberProfile"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:16px">My Membership</h3>
+            <div id="memberPlan"></div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">My Payment History</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payment ID</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="memberPayments"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">My Attendance</h3>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Check In</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="memberAttendance"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="page" id="trainerHome">
+
+        <div class="card hd">
+          <i class="ic">♞</i>
+          <div>
+            <h3>Trainer Dashboard</h3>
+            <small>Your trainer profile and assigned members</small>
+          </div>
+        </div>
+
+        <div class="grid g4 mt" id="trainerStats"></div>
+
+        <div class="grid g2 mt">
+
+          <div class="card">
+            <h3 style="margin-bottom:16px">My Profile</h3>
+            <div class="kv" id="trainerProfile"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:16px">My Speciality</h3>
+            <div id="trainerSpeciality"></div>
+          </div>
+
+        </div>
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">W-T03 – Mark Attendance</h3>
+
+          <form id="trainerAttendanceForm">
+            <label>Member</label>
+            <select id="trainerAttendanceMember" required></select>
+
+            <label>Date</label>
+            <input type="date" id="trainerAttendanceDate" required>
+
+            <label>Time</label>
+            <input type="time" id="trainerAttendanceTime" required>
+
+            <label>Status</label>
+            <select id="trainerAttendanceStatus" required>
+              <option value="Present">Present</option>
+              <option value="Absent">Absent</option>
+            </select>
+
+            <button class="btn" type="submit" style="margin-top:16px">
+              Save Attendance
+            </button>
+          </form>
+        </div>
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">My Assigned Members</h3>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member ID</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="trainerMembers"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">Assigned Members' Attendance</h3>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Member Name</th>
+                  <th>Check In</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="trainerAttendance"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- W-T05: My Schedule -->
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">W-T05 – My Weekly Schedule</h3>
+
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Activity</th>
+                  <th>Location</th>
+                </tr>
+              </thead>
+              <tbody id="trainerSchedule"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- W-T05: My Profile -->
+        <div class="card mt">
+          <h3 style="margin-bottom:12px">My Profile & Contact Update</h3>
+
+          <form id="trainerProfileForm">
+            <label>Full Name</label>
+            <input id="trainerProfileName" required>
+
+            <label>Email</label>
+            <input id="trainerProfileEmail" type="email" required>
+
+            <label>Phone</label>
+            <input id="trainerProfilePhone" required>
+
+            <label>Speciality</label>
+            <input id="trainerProfileSpec" required>
+
+            <button class="btn" type="submit" style="margin-top:16px">
+              Save Profile
+            </button>
+          </form>
+        </div>
+
+      </div>
+      <div class="page" id="prof">
+        <div class="card" id="pf"></div>
+      </div>
+    </main>
+  </div>
+  <div id="mod">
+    <div class="card">
+      <h3 id="mt2" style="margin-bottom:6px"></h3>
+      <form id="mf">
+        <div id="mfl"></div>
+        <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end"><button type="button" class="btn o"
+            id="mc">Cancel</button><button class="btn">Save</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
